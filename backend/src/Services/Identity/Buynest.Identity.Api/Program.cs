@@ -25,6 +25,5 @@ app.UseServiceDefaults();
 app.MapAuthEndpoints();
 
 await app.EnsureDatabaseAsync<IdentityDbContext>();
-await DevelopmentSeeder.SeedAsync(app);
 
 app.Run();
