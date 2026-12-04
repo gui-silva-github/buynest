@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using Buynest.BuildingBlocks.Auth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;

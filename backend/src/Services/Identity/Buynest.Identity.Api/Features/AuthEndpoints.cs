@@ -45,7 +45,9 @@ namespace Buynest.Identity.Api.Features
         {
             RuleFor(x => x.Name).NotEmpty().MaximumLength(150);
             RuleFor(x => x.Email).NotEmpty().EmailAddress();
-            RuleFor(x => x.Password).NotEmpty().MinimumLength(8);
+            RuleFor(x => x.Password).NotEmpty().MinimumLength(8)
+                .Matches("[A-Z]").WithMessage("A senha precisa de uma letra maiúscula.")
+                .Matches("[0-9]").WithMessage("A senha precisa de um número.");
             RuleFor(x => x.Role).Must(r => r is Roles.Admin or Roles.Operator).WithMessage("Perfil inválido.");
         }
     }

@@ -23,6 +23,7 @@ namespace Buynest.Catalog.Application.Products.Commands
                 .Matches("^[A-Za-z0-9-]+$").WithMessage("SKU aceita apenas letras, números e hífen.");
             RuleFor(x => x.Name).NotEmpty().MaximumLength(150);
             RuleFor(x => x.Description).MaximumLength(1000);
+            RuleFor(x => x.Price).GreaterThan(0);
             RuleFor(x => x.Category).IsInEnum();
         }
     }

@@ -56,6 +56,7 @@ namespace Buynest.Catalog.Api.Controllers
             Ok(await sender.Send(new GetProductStatusHistoryQuery(id), cancellationToken));
 
         [HttpPost]
+        [Authorize(Policy = Policies.AdminOnly)] // operador só consulta (a tela de pedido busca produtos)
         public async Task<IActionResult> Create(CreateProductCommand command, CancellationToken cancellationToken)
         {
             var id = await sender.Send(command, cancellationToken);
@@ -63,6 +64,7 @@ namespace Buynest.Catalog.Api.Controllers
         }
 
         [HttpPut("{id:guid}")]
+        [Authorize(Policy = Policies.AdminOnly)]
         public async Task<IActionResult> Update(Guid id, UpdateProductBody body, CancellationToken cancellationToken)
         {
             await sender.Send(new UpdateProductCommand(id, body.Name, body.Description, body.Price, body.Category, body.IsFeatured), cancellationToken);
@@ -70,6 +72,7 @@ namespace Buynest.Catalog.Api.Controllers
         }
 
         [HttpPatch("{id:guid}/status")]
+        [Authorize(Policy = Policies.AdminOnly)]
         public async Task<IActionResult> ChangeStatus(Guid id, ChangeStatusBody body, CancellationToken cancellationToken)
         {
             await sender.Send(new ChangeProductStatusCommand(id, body.Status, body.Reason), cancellationToken);
