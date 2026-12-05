@@ -19,7 +19,7 @@ namespace Buynest.Payment.Api.Domain
         public Guid OrderId { get; private set; }
         public decimal Amount { get; private set; }
         public string Method { get; private set; } = null!;
-        /// <summary>Quem processou (hoje sempre "Stripe"; a coluna permite trocar/somar provedores).</summary>
+        /// <summary>Quem processou: "Stripe" ou "Fake" (simulador). A coluna permite trocar/somar provedores.</summary>
         public string Provider { get; private set; } = null!;
         public PaymentStatus Status { get; private set; }
         public string? ProviderReference { get; private set; }

@@ -30,6 +30,9 @@ namespace Buynest.Payment.Api.Persistence
                e.Property<uint>("Version").IsRowVersion();
                e.Property(x => x.FailureReason).HasMaxLength(500);
                e.HasIndex(x => x.OrderId).IsUnique(); // 1 pagamento por pedido (idempotência no banco)
+               e.HasIndex(x => x.ProviderReference); // webhook localiza o pagamento pelo PaymentIntent
+               e.HasIndex(x => new { x.Status, x.CreatedAt }); // reconciliação: pendentes mais antigos primeiro
+               e.HasIndex(x => new { x.TenantId, x.CreatedAt }); // listagem do backoffice
                e.HasQueryFilter(x => CurrentTenantId == null || x.TenantId == CurrentTenantId); 
             });
 

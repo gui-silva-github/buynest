@@ -138,6 +138,8 @@ Variáveis do `.env` na raiz (lido pelo Docker Compose; veja `.env.example`). Co
 | `JWT_KEY` | `Jwt:Key` | chave de desenvolvimento | Assinatura do JWT (mín. 32 caracteres). **Troque fora do ambiente local.** |
 | `PAYMENT_PROVIDER` | `PaymentGateway:Provider` | `Fake` | `Fake` (simulador) ou `Stripe` |
 | `STRIPE_SECRET_KEY` | `Stripe:SecretKey` | vazio | Secret key do Stripe em modo teste (`sk_test_...`) |
+| `STRIPE_PUBLISHABLE_KEY` | `Stripe:PublishableKey` | vazio | Opcional: chave pública (`pk_test_...`) entregue ao front |
+| `STRIPE_ALLOW_LIVE_MODE` | `Stripe:AllowLiveMode` | `false` | Precisa ser `true` para aceitar chave `sk_live_` (cobrança real) |
 | `STRIPE_WEBHOOK_SECRET` | `Stripe:WebhookSecret` | vazio | Segredo de assinatura dos webhooks (`whsec_...`) |
 
 No frontend, `frontend/.env` define `VITE_GATEWAY_URL` (padrão `http://localhost:5000`), usado pelo proxy do Vite.
