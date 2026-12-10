@@ -1,5 +1,6 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
@@ -47,8 +48,17 @@ namespace Buynest.BuildingBlocks.Auth {
                     };
                 });
 
+            // Toda rota autenticada exige o tenant no token. Sem isso, o query filter dos DbContexts
+            // (que aceita "sem tenant" por causa dos consumers) devolveria dados de todas as empresas.
             services.AddAuthorizationBuilder()
-                .AddPolicy(Policies.AdminOnly, policy => policy.RequireRole(Roles.Admin));
+                .SetDefaultPolicy(new AuthorizationPolicyBuilder()
+                    .RequireAuthenticatedUser()
+                    .RequireClaim(BuynestClaims.TenantId)
+                    .Build())
+                .AddPolicy(Policies.AdminOnly, policy => policy
+                    .RequireAuthenticatedUser()
+                    .RequireClaim(BuynestClaims.TenantId)
+                    .RequireRole(Roles.Admin));
 
             return services;
         }

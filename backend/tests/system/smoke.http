@@ -1,0 +1,101 @@
+# Smoke test manual do backend pelo gateway (extensão REST Client do VS Code ou HTTP Client do Rider).
+# Pré-requisito: docker compose up -d --build (PAYMENT_PROVIDER=Fake). Execute as requisições em ordem.
+
+@gateway = http://localhost:5000
+@email = smoke-{{$timestamp}}@buynest.dev
+
+### 1. Cadastrar empresa (vira Admin) -> 201 com accessToken
+# @name register
+POST {{gateway}}/api/auth/register
+Content-Type: application/json
+
+{ "companyName": "Smoke Ltda", "name": "Admin Smoke", "email": "{{email}}", "password": "Smoke1234" }
+
+###
+@token = {{register.response.body.$.accessToken}}
+
+### 2. Quem sou eu -> 200, role Admin
+GET {{gateway}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### 3. Erro de validação -> 400, code validation_error, errors.sku
+POST {{gateway}}/api/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "sku": "sku inválido!", "name": "", "price": 0, "category": "Electronics", "isFeatured": false }
+
+### 4. Criar produto -> 201 com id
+# @name product
+POST {{gateway}}/api/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "sku": "SMK-{{$randomInt 1000 9999}}", "name": "Notebook Smoke", "description": "teste", "price": 199.90, "category": "Electronics", "isFeatured": true }
+
+###
+@productId = {{product.response.body.$.id}}
+
+### 5. Listar produtos (1ª página: vem do cache na 2ª chamada) -> 200, status "Active" em texto
+GET {{gateway}}/api/products?pageIndex=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### 6. Estoque criado pelo evento ProductCreated (aguarde ~2 s) -> 200, quantityOnHand 0
+GET {{gateway}}/api/inventory/{{productId}}
+Authorization: Bearer {{token}}
+
+### 7. Entrada de 10 unidades -> 204
+POST {{gateway}}/api/inventory/{{productId}}/movements
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "type": "Entry", "quantity": 10, "reason": "Smoke" }
+
+### 8. Pedido no Pix -> 202 com id (pedido Pending)
+# @name order
+POST {{gateway}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "paymentMethod": "Pix", "items": [{ "productId": "{{productId}}", "quantity": 2 }] }
+
+###
+@orderId = {{order.response.body.$.id}}
+
+### 9. Pagamento do pedido -> Pending com instruções do Pix (código copia e cola)
+GET {{gateway}}/api/payments/orders/{{orderId}}
+Authorization: Bearer {{token}}
+
+### 10. Repita até status Confirmed (o Fake "paga" o Pix sozinho); confira a timeline em ordem
+GET {{gateway}}/api/orders/{{orderId}}
+Authorization: Bearer {{token}}
+
+### 11. Estoque depois da venda -> quantityOnHand 8, quantityReserved 0
+GET {{gateway}}/api/inventory/{{productId}}
+Authorization: Bearer {{token}}
+
+### 12. Compensação: cartão recusado -> 202; depois Cancelled e estoque disponível volta a 8
+# @name declined
+POST {{gateway}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "paymentMethod": "CreditCard", "paymentToken": "pm_card_chargeDeclined", "items": [{ "productId": "{{productId}}", "quantity": 1 }] }
+
+###
+GET {{gateway}}/api/orders/{{declined.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### 13. Falta de estoque -> 202; depois Cancelled com motivo "Estoque insuficiente"
+POST {{gateway}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "paymentMethod": "Pix", "items": [{ "productId": "{{productId}}", "quantity": 999 }] }
+
+### 14. Sem token -> 401
+GET {{gateway}}/api/products
+
+### 15. Produto inexistente -> 404, code not_found, traceId preenchido
+GET {{gateway}}/api/products/00000000-0000-0000-0000-000000000001
+Authorization: Bearer {{token}}

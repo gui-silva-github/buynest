@@ -113,10 +113,12 @@ services:
     profiles: [stripe]
 
   # ---------- Frontend ----------
+  # Só sobe com: docker compose --profile frontend up -d --build // temporário
   frontend:
     build: ./frontend
     ports: ["3000:80"]
     depends_on: [gateway]
+    profiles: [frontend]
 
 volumes:
   pgdata:

@@ -21,7 +21,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(o =>
 {
     o.ForwardedHeaders = ForwardedHeaders.XForwardedFor;
     o.ForwardLimit = 1;
-    o.KnownNetworks.Clear(); // .NET 10: KnownIPNetworks
+    o.KnownIPNetworks.Clear();
     o.KnownProxies.Clear();
 });
 
