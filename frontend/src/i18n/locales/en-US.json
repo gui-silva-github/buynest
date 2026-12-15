@@ -1,0 +1,267 @@
+{
+  "menu": {
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "inventory": "Inventory",
+    "orders": "Orders",
+    "payments": "Payments",
+    "users": "Users"
+  },
+  "layout": {
+    "tenant": "Company:",
+    "logout": "Log out"
+  },
+  "roles": {
+    "Admin": "Administrator",
+    "Operator": "Operator"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View details",
+    "history": "History",
+    "changeStatus": "Change status"
+  },
+  "common": {
+    "createdAt": "Created at",
+    "updatedAt": "Updated at",
+    "date": "Date",
+    "user": "User",
+    "audit": "Audit"
+  },
+  "table": {
+    "search": "Search...",
+    "total": "{{count}} record(s)"
+  },
+  "validation": {
+    "required": "Required field.",
+    "email": "Invalid e-mail.",
+    "max": "Maximum of {{max}} characters.",
+    "min": "Minimum value: {{min}}."
+  },
+  "errors": {
+    "title": "The operation could not be completed",
+    "trace": "Trace id"
+  },
+  "guard": {
+    "title": "Leave without saving?",
+    "content": "You have unsaved changes that will be lost.",
+    "leave": "Leave anyway",
+    "stay": "Keep editing"
+  },
+  "deleteModal": {
+    "title": "Delete record?",
+    "content": "\"{{name}}\" will be permanently deleted."
+  },
+  "statusModal": {
+    "title": "Change status",
+    "newStatus": "New status",
+    "reason": "Reason",
+    "reasonRequired": "Please inform the block reason.",
+    "blockWarning": "Blocked products cannot be sold or edited."
+  },
+  "historyModal": {
+    "title": "Status history"
+  },
+  "status": {
+    "Active": "Active",
+    "Inactive": "Inactive",
+    "Blocked": "Blocked",
+    "Pending": "Pending",
+    "Confirmed": "Confirmed",
+    "Cancelled": "Cancelled",
+    "Approved": "Approved",
+    "Rejected": "Rejected"
+  },
+  "category": {
+    "Electronics": "Electronics",
+    "Fashion": "Fashion",
+    "Home": "Home",
+    "Books": "Books",
+    "Health": "Health",
+    "Other": "Other"
+  },
+  "movement": {
+    "Entry": "Entry",
+    "Exit": "Exit",
+    "Adjustment": "Adjustment",
+    "Reservation": "Reservation",
+    "ReservationRelease": "Reservation released",
+    "Sale": "Sale"
+  },
+  "paymentMethod": {
+    "CreditCard": "Credit card",
+    "Pix": "Pix"
+  },
+  "auth": {
+    "heroTitle": "Your whole store,",
+    "heroHighlight": "in one nest.",
+    "featureCatalog": "Catalog, inventory and orders in one dashboard",
+    "featureRealtime": "Order status updated in real time",
+    "featureSecure": "Secure payments and data isolated per company"
+  },
+  "login": {
+    "subtitle": "Sign in to your company dashboard",
+    "email": "E-mail",
+    "password": "Password",
+    "submit": "Sign in",
+    "invalid": "Invalid e-mail or password.",
+    "noAccount": "Don't have an account?",
+    "createAccount": "Register your company",
+    "title": "Welcome back"
+  },
+  "register": {
+    "subtitle": "Register your company to get started",
+    "companyName": "Company name",
+    "name": "Your name",
+    "confirmPassword": "Confirm password",
+    "passwordRule": "At least 8 characters, with one uppercase letter and one number.",
+    "passwordMismatch": "Passwords do not match.",
+    "submit": "Create account",
+    "hasAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "title": "Create your account"
+  },
+  "dashboard": {
+    "subtitle": "Operation overview",
+    "products": "Registered products",
+    "lowStock": "Items below minimum",
+    "pendingOrders": "Pending orders",
+    "pendingPayments": "Pending payments",
+    "liveEvents": "Live events",
+    "noEvents": "Place an order to watch the saga happen here."
+  },
+  "products": {
+    "subtitle": "Company catalog",
+    "new": "New product",
+    "name": "Name",
+    "category": "Category",
+    "price": "Price",
+    "description": "Description",
+    "featured": "Featured product",
+    "searchPlaceholder": "Search by name or SKU",
+    "skuInvalid": "Use only letters, numbers and hyphens.",
+    "priceInvalid": "Price must be greater than zero.",
+    "created": "Product created!",
+    "updated": "Product updated!",
+    "deleted": "Product deleted.",
+    "statusChanged": "Status changed.",
+    "blockedTitle": "Blocked product",
+    "tabs": {
+      "general": "General",
+      "pricing": "Price & description"
+    }
+  },
+  "inventory": {
+    "subtitle": "Balance, reservations and movements",
+    "product": "Product",
+    "onHand": "On hand",
+    "reserved": "Reserved",
+    "available": "Available",
+    "minimum": "Minimum stock",
+    "belowMinimum": "Below minimum",
+    "onlyBelowMinimum": "Only below minimum",
+    "movements": "Movements",
+    "newMovement": "New movement",
+    "movementType": "Type",
+    "quantity": "Quantity",
+    "newBalance": "New balance",
+    "reason": "Reason",
+    "delta": "Change",
+    "balanceAfter": "Balance after",
+    "order": "Order",
+    "system": "System",
+    "movementSaved": "Movement registered.",
+    "minimumSaved": "Minimum stock updated.",
+    "filterAll": "All items"
+  },
+  "orders": {
+    "subtitle": "Orders processed by the saga (stock → payment)",
+    "new": "New order",
+    "number": "Number",
+    "customer": "Customer",
+    "items": "Items",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "payment": "Payment",
+    "paymentMethod": "Payment method",
+    "paymentHint": "The card is typed into Stripe's secure form and never touches our servers. For Pix, the QR code shows up on the order details once stock is reserved.",
+    "searchProduct": "Search an active product by name or SKU...",
+    "emptyCart": "Add at least one product.",
+    "place": "Place order",
+    "placed": "Order received! Processing stock and payment...",
+    "cancelled": "Order cancelled",
+    "awaitingPayment": "Waiting for stock reservation...",
+    "details": "Order details",
+    "timeline": {
+      "title": "Timeline",
+      "live": "Happening now…",
+      "liveBadge": "Live",
+      "steps": {
+        "OrderPlaced": "Order received",
+        "StockReserved": "Stock reserved",
+        "StockReservationFailed": "Insufficient stock",
+        "PaymentRequested": "Charge requested",
+        "PaymentApproved": "Payment approved",
+        "PaymentRejected": "Payment declined",
+        "StockConfirmed": "Stock deducted",
+        "StockReleased": "Stock reservation returned",
+        "OrderConfirmed": "Order confirmed",
+        "OrderCancelled": "Order cancelled"
+      },
+      "inProgress": {
+        "reservingStock": "Reserving stock…",
+        "requestingPayment": "Requesting the charge…",
+        "processingPayment": "Processing the payment…",
+        "awaitingPix": "Waiting for the Pix payment",
+        "confirming": "Confirming the order…",
+        "cancelling": "Cancelling the order…"
+      },
+      "upcoming": {
+        "stock": "Stock reservation",
+        "payment": "Payment",
+        "finish": "Order completion"
+      }
+    }
+  },
+  "payments": {
+    "subtitle": "Charges created by orders",
+    "id": "Payment",
+    "amount": "Amount",
+    "reason": "Reason",
+    "reference": "Reference",
+    "provider": "Provider"
+  },
+  "users": {
+    "subtitle": "People with access to the company's back office",
+    "new": "New user",
+    "name": "Name",
+    "role": "Role",
+    "created": "User created.",
+    "roleHint": "Operators place orders and move stock, but cannot access the product catalog or change the minimum stock."
+  },
+  "checkout": {
+    "stripeUnavailable": "Could not load card payments.",
+    "stripeLoading": "The payment form is still loading. Try again in a moment.",
+    "addItemsFirst": "Add items to the order to enter the card.",
+    "cardInvalid": "Check the card details.",
+    "testModeHint": "Stripe test mode: approved 4242 4242 4242 4242 · 3D Secure 4000 0027 6000 3184 · declined 4000 0000 0000 0002 (any future date and CVC).",
+    "authRequired": "Your bank asked for confirmation (3D Secure).",
+    "authRequiredHint": "Complete the authentication in your bank's window to finish the payment.",
+    "authenticate": "Authenticate payment",
+    "authFailed": "Authentication was not completed.",
+    "authDone": "Authentication sent. Waiting for payment confirmation…",
+    "pixTitle": "Pay with Pix",
+    "pixHint": "Scan the QR code in your bank's app or use Pix copy and paste.",
+    "pixExpiresAt": "Valid until {{date}}",
+    "pixInstructions": "Open Stripe's payment instructions"
+  },
+  "realtime": {
+    "orderConfirmed": "Order {{number}} confirmed",
+    "orderCancelled": "Order {{number}} cancelled"
+  },
+  "notFound": "Page not found."
+}

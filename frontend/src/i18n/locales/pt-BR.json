@@ -1,0 +1,267 @@
+{
+  "menu": {
+    "dashboard": "Painel",
+    "products": "Produtos",
+    "inventory": "Estoque",
+    "orders": "Pedidos",
+    "payments": "Pagamentos",
+    "users": "Usuários"
+  },
+  "layout": {
+    "tenant": "Empresa:",
+    "logout": "Sair"
+  },
+  "roles": {
+    "Admin": "Administrador",
+    "Operator": "Operador"
+  },
+  "actions": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "view": "Ver detalhes",
+    "history": "Histórico",
+    "changeStatus": "Alterar status"
+  },
+  "common": {
+    "createdAt": "Criado em",
+    "updatedAt": "Atualizado em",
+    "date": "Data",
+    "user": "Usuário",
+    "audit": "Auditoria"
+  },
+  "table": {
+    "search": "Buscar...",
+    "total": "{{count}} registro(s)"
+  },
+  "validation": {
+    "required": "Campo obrigatório.",
+    "email": "E-mail inválido.",
+    "max": "Máximo de {{max}} caracteres.",
+    "min": "Valor mínimo: {{min}}."
+  },
+  "errors": {
+    "title": "Não foi possível concluir a operação",
+    "trace": "Código de rastreio"
+  },
+  "guard": {
+    "title": "Sair sem salvar?",
+    "content": "Existem alterações não salvas que serão perdidas.",
+    "leave": "Sair mesmo assim",
+    "stay": "Continuar editando"
+  },
+  "deleteModal": {
+    "title": "Excluir registro?",
+    "content": "\"{{name}}\" será excluído permanentemente."
+  },
+  "statusModal": {
+    "title": "Alterar status",
+    "newStatus": "Novo status",
+    "reason": "Motivo",
+    "reasonRequired": "Informe o motivo do bloqueio.",
+    "blockWarning": "Produtos bloqueados não podem ser vendidos nem editados."
+  },
+  "historyModal": {
+    "title": "Histórico de status"
+  },
+  "status": {
+    "Active": "Ativo",
+    "Inactive": "Inativo",
+    "Blocked": "Bloqueado",
+    "Pending": "Pendente",
+    "Confirmed": "Confirmado",
+    "Cancelled": "Cancelado",
+    "Approved": "Aprovado",
+    "Rejected": "Recusado"
+  },
+  "category": {
+    "Electronics": "Eletrônicos",
+    "Fashion": "Moda",
+    "Home": "Casa",
+    "Books": "Livros",
+    "Health": "Saúde",
+    "Other": "Outros"
+  },
+  "movement": {
+    "Entry": "Entrada",
+    "Exit": "Saída",
+    "Adjustment": "Ajuste",
+    "Reservation": "Reserva",
+    "ReservationRelease": "Reserva liberada",
+    "Sale": "Venda"
+  },
+  "paymentMethod": {
+    "CreditCard": "Cartão de crédito",
+    "Pix": "Pix"
+  },
+  "auth": {
+    "heroTitle": "Sua loja inteira,",
+    "heroHighlight": "em um só ninho.",
+    "featureCatalog": "Catálogo, estoque e pedidos no mesmo painel",
+    "featureRealtime": "Status dos pedidos atualizados em tempo real",
+    "featureSecure": "Pagamentos seguros e dados isolados por empresa"
+  },
+  "login": {
+    "subtitle": "Acesse o painel da sua empresa",
+    "email": "E-mail",
+    "password": "Senha",
+    "submit": "Entrar",
+    "invalid": "E-mail ou senha inválidos.",
+    "noAccount": "Ainda não tem conta?",
+    "createAccount": "Cadastre sua empresa",
+    "title": "Bem-vindo de volta"
+  },
+  "register": {
+    "subtitle": "Cadastre sua empresa e comece a usar",
+    "companyName": "Nome da empresa",
+    "name": "Seu nome",
+    "confirmPassword": "Confirme a senha",
+    "passwordRule": "Mínimo de 8 caracteres, com uma letra maiúscula e um número.",
+    "passwordMismatch": "As senhas não conferem.",
+    "submit": "Criar conta",
+    "hasAccount": "Já tem conta?",
+    "signIn": "Entrar",
+    "title": "Crie sua conta"
+  },
+  "dashboard": {
+    "subtitle": "Visão geral da operação",
+    "products": "Produtos cadastrados",
+    "lowStock": "Itens abaixo do mínimo",
+    "pendingOrders": "Pedidos pendentes",
+    "pendingPayments": "Pagamentos pendentes",
+    "liveEvents": "Eventos em tempo real",
+    "noEvents": "Crie um pedido para ver a saga acontecendo aqui."
+  },
+  "products": {
+    "subtitle": "Catálogo da empresa",
+    "new": "Novo produto",
+    "name": "Nome",
+    "category": "Categoria",
+    "price": "Preço",
+    "description": "Descrição",
+    "featured": "Produto em destaque",
+    "searchPlaceholder": "Buscar por nome ou SKU",
+    "skuInvalid": "Use apenas letras, números e hífen.",
+    "priceInvalid": "O preço deve ser maior que zero.",
+    "created": "Produto cadastrado!",
+    "updated": "Produto atualizado!",
+    "deleted": "Produto excluído.",
+    "statusChanged": "Status alterado.",
+    "blockedTitle": "Produto bloqueado",
+    "tabs": {
+      "general": "Dados gerais",
+      "pricing": "Preço e descrição"
+    }
+  },
+  "inventory": {
+    "subtitle": "Saldo, reservas e movimentações",
+    "product": "Produto",
+    "onHand": "Em estoque",
+    "reserved": "Reservado",
+    "available": "Disponível",
+    "minimum": "Estoque mínimo",
+    "belowMinimum": "Abaixo do mínimo",
+    "onlyBelowMinimum": "Somente abaixo do mínimo",
+    "movements": "Movimentações",
+    "newMovement": "Nova movimentação",
+    "movementType": "Tipo",
+    "quantity": "Quantidade",
+    "newBalance": "Novo saldo",
+    "reason": "Motivo",
+    "delta": "Variação",
+    "balanceAfter": "Saldo após",
+    "order": "Pedido",
+    "system": "Sistema",
+    "movementSaved": "Movimentação registrada.",
+    "minimumSaved": "Estoque mínimo atualizado.",
+    "filterAll": "Todos os itens"
+  },
+  "orders": {
+    "subtitle": "Pedidos processados pela saga (estoque → pagamento)",
+    "new": "Novo pedido",
+    "number": "Número",
+    "customer": "Cliente",
+    "items": "Itens",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "payment": "Pagamento",
+    "paymentMethod": "Forma de pagamento",
+    "paymentHint": "O cartão é digitado no formulário seguro do Stripe e nunca passa pelos nossos servidores. No Pix, o QR Code aparece no detalhe do pedido assim que o estoque for reservado.",
+    "searchProduct": "Buscar produto ativo por nome ou SKU...",
+    "emptyCart": "Adicione pelo menos um produto.",
+    "place": "Finalizar pedido",
+    "placed": "Pedido recebido! Processando estoque e pagamento...",
+    "cancelled": "Pedido cancelado",
+    "awaitingPayment": "Aguardando a reserva de estoque...",
+    "details": "Dados do pedido",
+    "timeline": {
+      "title": "Linha do tempo",
+      "live": "Acontecendo agora…",
+      "liveBadge": "Ao vivo",
+      "steps": {
+        "OrderPlaced": "Pedido recebido",
+        "StockReserved": "Estoque reservado",
+        "StockReservationFailed": "Estoque insuficiente",
+        "PaymentRequested": "Cobrança solicitada",
+        "PaymentApproved": "Pagamento aprovado",
+        "PaymentRejected": "Pagamento recusado",
+        "StockConfirmed": "Baixa no estoque",
+        "StockReleased": "Reserva de estoque devolvida",
+        "OrderConfirmed": "Pedido confirmado",
+        "OrderCancelled": "Pedido cancelado"
+      },
+      "inProgress": {
+        "reservingStock": "Reservando estoque…",
+        "requestingPayment": "Solicitando a cobrança…",
+        "processingPayment": "Processando o pagamento…",
+        "awaitingPix": "Aguardando o pagamento do Pix",
+        "confirming": "Confirmando o pedido…",
+        "cancelling": "Cancelando o pedido…"
+      },
+      "upcoming": {
+        "stock": "Reserva de estoque",
+        "payment": "Pagamento",
+        "finish": "Conclusão do pedido"
+      }
+    }
+  },
+  "payments": {
+    "subtitle": "Cobranças geradas pelos pedidos",
+    "id": "Pagamento",
+    "amount": "Valor",
+    "reason": "Motivo",
+    "reference": "Referência",
+    "provider": "Provedor"
+  },
+  "users": {
+    "subtitle": "Pessoas com acesso ao backoffice da empresa",
+    "new": "Novo usuário",
+    "name": "Nome",
+    "role": "Perfil",
+    "created": "Usuário criado.",
+    "roleHint": "Operador cria pedidos e movimenta o estoque, mas não acessa o cadastro de produtos nem altera o estoque mínimo."
+  },
+  "checkout": {
+    "stripeUnavailable": "Não foi possível carregar o pagamento com cartão.",
+    "stripeLoading": "O formulário de pagamento ainda está carregando. Tente novamente em instantes.",
+    "addItemsFirst": "Adicione itens ao pedido para informar o cartão.",
+    "cardInvalid": "Confira os dados do cartão.",
+    "testModeHint": "Modo teste do Stripe: aprovado 4242 4242 4242 4242 · 3D Secure 4000 0027 6000 3184 · recusado 4000 0000 0000 0002 (qualquer data futura e CVC).",
+    "authRequired": "Seu banco pediu uma confirmação (3D Secure).",
+    "authRequiredHint": "Conclua a autenticação na janela do banco para finalizar o pagamento.",
+    "authenticate": "Autenticar pagamento",
+    "authFailed": "A autenticação não foi concluída.",
+    "authDone": "Autenticação enviada. Aguardando a confirmação do pagamento…",
+    "pixTitle": "Pague com Pix",
+    "pixHint": "Escaneie o QR Code no app do seu banco ou use o Pix copia e cola.",
+    "pixExpiresAt": "Válido até {{date}}",
+    "pixInstructions": "Abrir instruções de pagamento do Stripe"
+  },
+  "realtime": {
+    "orderConfirmed": "Pedido {{number}} confirmado",
+    "orderCancelled": "Pedido {{number}} cancelado"
+  },
+  "notFound": "Página não encontrada."
+}

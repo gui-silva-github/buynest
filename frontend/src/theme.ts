@@ -1,0 +1,75 @@
+import type { ThemeConfig } from 'antd';
+
+/** Cores da marca BuyNest, tiradas da logo: casa/ninho (marinho), cesta (turquesa) e cadeado (âmbar). */
+export const brand = {
+  navy: '#0b2a5b',
+  navyDark: '#071d40',
+  teal: '#119fa9',
+  tealDark: '#0b7f88',
+  tealSoft: '#e6f6f7',
+  amber: '#e09d35',
+  amberSoft: '#fdf3e2',
+  surface: '#f4f7fb',
+  border: '#e3e9f1',
+} as const;
+
+/** Tokens de tema do Ant Design: turquesa como ação primária, marinho no texto e nos títulos. */
+export const theme: ThemeConfig = {
+  token: {
+    colorPrimary: brand.teal,
+    colorLink: brand.tealDark,
+    colorInfo: brand.teal,
+    colorSuccess: '#16a34a',
+    colorWarning: brand.amber,
+    colorError: '#dc2626',
+    colorTextBase: '#14213d',
+    colorBgLayout: brand.surface,
+    colorBorderSecondary: brand.border,
+    borderRadius: 10,
+    borderRadiusLG: 14,
+    controlHeight: 38,
+    fontFamily: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    boxShadowTertiary: '0 1px 2px rgba(11, 42, 91, 0.04), 0 4px 16px rgba(11, 42, 91, 0.06)',
+  },
+  components: {
+    Layout: {
+      siderBg: '#ffffff',
+      headerBg: 'rgba(255, 255, 255, 0.85)',
+      headerHeight: 64,
+      triggerBg: '#ffffff',
+      triggerColor: brand.navy,
+    },
+    Menu: {
+      itemBg: 'transparent',
+      itemColor: '#475569',
+      itemHoverBg: brand.surface,
+      itemHoverColor: brand.navy,
+      itemSelectedBg: brand.tealSoft,
+      itemSelectedColor: brand.tealDark,
+      itemBorderRadius: 10,
+      itemMarginInline: 12,
+      itemHeight: 44,
+      iconSize: 17,
+      activeBarBorderWidth: 0,
+    },
+    Typography: { colorTextHeading: brand.navy, fontWeightStrong: 700 },
+    Card: { headerFontSize: 16 },
+    Table: {
+      headerBg: '#f8fafc',
+      headerColor: '#64748b',
+      headerSplitColor: 'transparent',
+      headerBorderRadius: 0,
+      borderColor: '#eef2f7',
+      rowHoverBg: '#f3fafb',
+      rowSelectedBg: brand.tealSoft,
+      cellPaddingBlock: 14,
+      cellPaddingInline: 20,
+      footerBg: '#f8fafc',
+    },
+    Pagination: { itemActiveBg: brand.tealSoft },
+    Timeline: { itemPaddingBottom: 22, tailColor: brand.border, dotBg: 'transparent' },
+    Button: { primaryShadow: '0 4px 12px rgba(17, 159, 169, 0.25)', fontWeight: 500 },
+    Statistic: { contentFontSize: 30 },
+    Tag: { borderRadiusSM: 6 },
+  },
+};
